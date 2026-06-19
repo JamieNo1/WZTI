@@ -1,0 +1,135 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    background: #080a14;
+    font-family:
+      Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+      "Segoe UI", "Microsoft YaHei", sans-serif;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    margin: 0;
+  }
+
+  html,
+  body {
+    overflow-x: hidden;
+  }
+
+  body {
+    min-width: 320px;
+    background:
+      linear-gradient(115deg, rgba(67, 227, 255, 0.08) 0 1px, transparent 1px 18px),
+      radial-gradient(circle at 16% -8%, rgba(67, 227, 255, 0.24), transparent 24rem),
+      radial-gradient(circle at 94% 12%, rgba(255, 93, 170, 0.16), transparent 22rem),
+      radial-gradient(circle at 50% 105%, rgba(248, 201, 106, 0.12), transparent 22rem),
+      linear-gradient(180deg, #050713 0%, #101629 45%, #050713 100%);
+    background-attachment: fixed;
+    color: #f8fafc;
+  }
+
+  button {
+    font: inherit;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    border: 1px solid rgba(67, 227, 255, 0.16);
+    background:
+      linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.025)),
+      rgba(17, 23, 40, 0.78);
+    box-shadow:
+      0 20px 70px rgba(0, 0, 0, 0.34),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(18px);
+  }
+
+  .energy-border {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .energy-border::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, rgba(67, 227, 255, 0.75), rgba(248, 201, 106, 0.55), rgba(255, 93, 170, 0.45));
+    mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .grid-glow {
+    background-image:
+      linear-gradient(rgba(67, 227, 255, 0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(67, 227, 255, 0.08) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+
+  .page-enter {
+    animation: page-enter 420ms ease both;
+  }
+
+  .float-soft {
+    animation: float-soft 4.2s ease-in-out infinite;
+  }
+}
+
+@layer utilities {
+  .text-energy {
+    background: linear-gradient(92deg, #ffffff 0%, #f8c96a 48%, #43e3ff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float-soft {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
